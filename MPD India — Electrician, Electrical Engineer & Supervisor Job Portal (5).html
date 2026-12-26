@@ -1,0 +1,718 @@
+<!-- ... existing code ... -->
+  <!-- Google Fonts for Stylish Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ... existing code ... */
+    .resume-print-root { display: none; }
+
+    /* ================= Stylish A4 CV Builder Templates ================= */
+    .cv-controls-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .cv-controls-bar { grid-template-columns: 1fr; }
+    }
+    .cv-autofit-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      height: 42px;
+    }
+    .cv-autofit-toggle input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .cv-a4-stage {
+      width: 100%;
+      overflow-x: auto;
+      background: #e9eef3;
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .cv-a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #16222c;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.14);
+      position: relative;
+      box-sizing: border-box;
+      overflow: hidden;
+      transform-origin: top left;
+    }
+    .cv-a4-inner {
+      width: 100%;
+      min-height: 297mm;
+      box-sizing: border-box;
+      transform-origin: top center;
+    }
+
+    /* Template Fonts */
+    .cv-font-jakarta { font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif; }
+    .cv-font-playfair { font-family: "Playfair Display", Georgia, serif; }
+    .cv-font-inter { font-family: "Inter", "Segoe UI", Arial, sans-serif; }
+    .cv-font-merriweather { font-family: "Merriweather", Georgia, serif; }
+
+    /* Shared CV elements */
+    .cv-photo-box {
+      width: 96px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f1f5f9;
+      display: block;
+    }
+    .cv-sig-img {
+      max-height: 44px;
+      max-width: 160px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .cv-skill-chip {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin: 0 5px 6px 0;
+    }
+
+    /* Template 1: Modern Two-Column (Teal Sidebar) */
+    .cv-tpl-modern {
+      display: grid;
+      grid-template-columns: 34% 66%;
+      min-height: 297mm;
+    }
+    .cv-tpl-modern .cv-sidebar {
+      background: linear-gradient(180deg, #0B5E73 0%, #084757 100%);
+      color: #f8fafc;
+      padding: 28px 20px;
+    }
+    .cv-tpl-modern .cv-sidebar .cv-photo-box {
+      width: 118px;
+      height: 136px;
+      margin: 0 auto 18px;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+    }
+    .cv-tpl-modern .cv-side-heading {
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      padding-bottom: 5px;
+      margin: 18px 0 9px;
+      font-weight: 700;
+    }
+    .cv-tpl-modern .cv-side-item {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-bottom: 6px;
+      color: #f1f5f9;
+      word-break: break-word;
+    }
+    .cv-tpl-modern .cv-skill-chip {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .cv-tpl-modern .cv-main {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .cv-tpl-modern .cv-name {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0B5E73;
+      line-height: 1.15;
+      margin: 0 0 4px;
+    }
+    .cv-tpl-modern .cv-role {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #C2255C;
+      margin-bottom: 14px;
+    }
+    .cv-tpl-modern .cv-sec-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0B5E73;
+      border-bottom: 2px solid #C2255C;
+      padding-bottom: 4px;
+      margin: 18px 0 8px;
+    }
+
+    /* Template 2: Executive Classic */
+    .cv-tpl-executive {
+      padding: 30px 32px;
+      min-height: 297mm;
+      display: flex;
+      flex-direction: column;
+    }
+    .cv-tpl-executive .cv-exec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      border-top: 5px solid #0B5E73;
+      border-bottom: 2px solid #C2255C;
+      padding: 18px 0 16px;
+      margin-bottom: 16px;
+    }
+    .cv-tpl-executive .cv-name {
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 4px;
+      line-height: 1.12;
+    }
+    .cv-tpl-executive .cv-role {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0B5E73;
+      margin-bottom: 8px;
+    }
+    .cv-tpl-executive .cv-contact-line {
+      font-size: 0.84rem;
+      color: #475569;
+      line-height: 1.55;
+    }
+    .cv-tpl-executive .cv-photo-box {
+      border: 2px solid #0B5E73;
+      flex-shrink: 0;
+    }
+    .cv-tpl-executive .cv-sec-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0B5E73;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin: 16px 0 8px;
+    }
+    .cv-tpl-executive .cv-skill-chip {
+      background: #e6f3f7;
+      color: #0B5E73;
+      border: 1px solid #bcdce5;
+    }
+
+    /* Template 3: Minimalist Stylish */
+    .cv-tpl-minimal {
+      padding: 34px 36px;
+      min-height: 297mm;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+    .cv-tpl-minimal .cv-min-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #cbd5e1;
+      margin-bottom: 18px;
+    }
+    .cv-tpl-minimal .cv-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #16222c;
+      margin: 0 0 6px;
+      line-height: 1.1;
+    }
+    .cv-tpl-minimal .cv-role {
+      font-size: 0.92rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #C2255C;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .cv-tpl-minimal .cv-min-contact {
+      font-size: 0.82rem;
+      color: #475569;
+      line-height: 1.6;
+    }
+    .cv-tpl-minimal .cv-photo-box {
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      border: 3px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+    .cv-tpl-minimal .cv-min-panel {
+      background: #f8fafc;
+      border-left: 3px solid #0B5E73;
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+    }
+    .cv-tpl-minimal .cv-sec-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0B5E73;
+      margin: 12px 0 6px;
+    }
+    .cv-tpl-minimal .cv-skill-chip {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .cv-text {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #334155;
+      margin: 0 0 6px;
+      white-space: pre-line;
+    }
+    .cv-sig-footer {
+      margin-top: auto;
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 0.82rem;
+      color: #475569;
+    }
+
+    /* Exact A4 Print Mode — Prints ONLY the clean A4 CV */
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      header, main, footer, .modal-backdrop, .toast-container { display: none !important; }
+      .resume-print-root {
+        display: block !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        overflow: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .resume-print-root .cv-a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<!-- ... existing code ... -->
+          <div id="emp-resume-builder-panel">
+            <!-- Template, Font & Auto-Fit Controls -->
+            <div class="cv-controls-bar">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="rb-template">CV Template Design</label>
+                <select id="rb-template" class="form-control">
+                  <option value="modern">Modern Two-Column (Teal Sidebar)</option>
+                  <option value="executive">Executive Classic</option>
+                  <option value="minimal">Minimalist Stylish</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="rb-font">Stylish Font Style</label>
+                <select id="rb-font" class="form-control">
+                  <option value="jakarta">Plus Jakarta Sans (Modern)</option>
+                  <option value="playfair">Playfair Display (Stylish Serif)</option>
+                  <option value="inter">Inter (Clean Corporate)</option>
+                  <option value="merriweather">Merriweather (Classic Editorial)</option>
+                </select>
+              </div>
+              <label class="cv-autofit-toggle" title="Automatically scales content to fit cleanly on 1 A4 page">
+                <input type="checkbox" id="rb-autofit" checked />
+                Auto-Fit to 1 A4 Page
+              </label>
+            </div>
+
+            <div class="grid-2" style="align-items:start;">
+              <form id="resume-builder-form" class="card">
+                <h3 style="margin-bottom:14px;">Edit CV Details</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="rb-name">Full Name</label>
+                    <input type="text" id="rb-name" class="form-control" placeholder="e.g., Rahul Sharma" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="rb-role">Target Job Title</label>
+                    <input type="text" id="rb-role" class="form-control" placeholder="e.g., Electrical Supervisor" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="rb-phone">Phone / WhatsApp</label>
+                    <input type="text" id="rb-phone" class="form-control" placeholder="e.g., +91 9876543210" />
+                  </div>
+                  <div class="form-group">
+                    <label for="rb-email">Email ID</label>
+                    <input type="email" id="rb-email" class="form-control" placeholder="e.g., rahul@email.com" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="rb-city">City / Address</label>
+                    <input type="text" id="rb-city" class="form-control" placeholder="e.g., Navi Mumbai, Maharashtra" />
+                  </div>
+                  <div class="form-group">
+                    <label for="rb-languages">Languages Known</label>
+                    <input type="text" id="rb-languages" class="form-control" placeholder="e.g., Hindi, English, Marathi" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="rb-summary">Professional Summary / Career Objective</label>
+                  <textarea id="rb-summary" class="form-control" placeholder="Brief summary of your experience and strengths..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="rb-skills">Key Skills (comma separated)</label>
+                  <input type="text" id="rb-skills" class="form-control" placeholder="e.g., LT/HT Panel, Industrial Wiring, AutoCAD, Safety Audit" />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="rb-exp-title">Work Experience Title / Company</label>
+                    <input type="text" id="rb-exp-title" class="form-control" placeholder="e.g., Electrician — ABC Infra (2022–2026)" />
+                  </div>
+                  <div class="form-group">
+                    <label for="rb-edu">Education / Qualification</label>
+                    <input type="text" id="rb-edu" class="form-control" placeholder="e.g., ITI Electrician / Diploma Electrical (2021)" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="rb-exp-desc">Experience Details / Responsibilities</label>
+                  <textarea id="rb-exp-desc" class="form-control" placeholder="• Panel wiring & maintenance&#10;• Site supervision & fault troubleshooting"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="rb-photo-input">Passport Photo Upload</label>
+                    <input type="file" id="rb-photo-input" class="form-control" accept="image/*" />
+                  </div>
+                  <div class="form-group">
+                    <label for="rb-sig-input">Signature Upload</label>
+                    <input type="file" id="rb-sig-input" class="form-control" accept="image/*" />
+                  </div>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+                  <button type="submit" class="btn btn-primary">Save Resume</button>
+                  <button type="button" class="btn btn-emerald" onclick="printSavedOrCurrentResume()">&#128424; Print / Save as PDF (A4)</button>
+                </div>
+              </form>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <strong style="font-size:0.9rem;color:var(--primary);">Live A4 Preview</strong>
+                  <span id="cv-fit-badge" style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">Scale: 100%</span>
+                </div>
+                <div class="cv-a4-stage">
+                  <div id="rb-live-preview" class="cv-a4-sheet"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<!-- ... existing code ... -->
+    function renderResumeTemplateHTML(data) {
+      const tpl = data.template || "modern";
+      const fontClass = "cv-font-" + (data.font || "jakarta");
+      const name = esc(data.name || "Your Full Name");
+      const role = esc(data.role || "Electrician / Electrical Engineer");
+      const phone = esc(data.phone || "");
+      const email = esc(data.email || "");
+      const city = esc(data.city || "");
+      const languages = esc(data.languages || "Hindi, English");
+      const summary = esc(data.summary || "Dedicated and skilled professional seeking a challenging role to contribute technical expertise and deliver quality results.");
+      const expTitle = esc(data.expTitle || "");
+      const expDesc = esc(data.expDesc || "");
+      const edu = esc(data.edu || "");
+      const skillsArr = (data.skills || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const skillsHtml = skillsArr.length
+        ? skillsArr.map((s) => `<span class="cv-skill-chip">${esc(s)}</span>`).join("")
+        : `<span class="cv-skill-chip">Add skills</span>`;
+
+      const photoHtml = data.photo
+        ? `<img src="${data.photo}" alt="Passport Photo" class="cv-photo-box" />`
+        : "";
+      const sigHtml = data.signature
+        ? `<img src="${data.signature}" alt="Signature" class="cv-sig-img" />`
+        : `<div style="height:30px;"></div>`;
+
+      const sigBlock = `
+        <div class="cv-sig-footer">
+          <div>Date: ${new Date().toLocaleDateString("en-IN")}</div>
+          <div style="text-align:center;">
+            ${sigHtml}
+            <div style="border-top:1px solid #94a3b8;padding-top:3px;min-width:130px;font-weight:600;">${name}</div>
+          </div>
+        </div>`;
+
+      if (tpl === "executive") {
+        return `
+          <div class="cv-a4-inner cv-tpl-executive ${fontClass}">
+            <div class="cv-exec-header">
+              <div>
+                <h1 class="cv-name">${name}</h1>
+                <div class="cv-role">${role}</div>
+                <div class="cv-contact-line">
+                  ${phone ? `&#128222; ${phone}` : ""}${email ? ` &nbsp;|&nbsp; &#9993; ${email}` : ""}<br>
+                  ${city ? `&#128205; ${city}` : ""}${languages ? ` &nbsp;|&nbsp; Languages: ${languages}` : ""}
+                </div>
+              </div>
+              ${photoHtml}
+            </div>
+            <div class="cv-sec-title">Professional Summary</div>
+            <p class="cv-text">${summary}</p>
+            <div class="cv-sec-title">Key Skills &amp; Core Competencies</div>
+            <div style="margin-bottom:8px;">${skillsHtml}</div>
+            ${(expTitle || expDesc) ? `
+              <div class="cv-sec-title">Work Experience</div>
+              ${expTitle ? `<div style="font-weight:700;font-size:0.95rem;color:#0f172a;margin-bottom:4px;">${expTitle}</div>` : ""}
+              ${expDesc ? `<p class="cv-text">${expDesc}</p>` : ""}
+            ` : ""}
+            ${edu ? `
+              <div class="cv-sec-title">Education &amp; Qualification</div>
+              <p class="cv-text">${edu}</p>
+            ` : ""}
+            ${sigBlock}
+          </div>`;
+      }
+
+      if (tpl === "minimal") {
+        return `
+          <div class="cv-a4-inner cv-tpl-minimal ${fontClass}">
+            <div class="cv-min-header">
+              <div>
+                <h1 class="cv-name">${name}</h1>
+                <div class="cv-role">${role}</div>
+                <div class="cv-min-contact">
+                  ${[phone, email, city].filter(Boolean).join(" &nbsp;•&nbsp; ")}
+                  ${languages ? `<br>Languages: ${languages}` : ""}
+                </div>
+              </div>
+              ${photoHtml}
+            </div>
+            <div class="cv-min-panel">
+              <div class="cv-sec-title" style="margin-top:0;">Profile</div>
+              <p class="cv-text">${summary}</p>
+            </div>
+            <div class="cv-sec-title">Expertise &amp; Skills</div>
+            <div style="margin-bottom:10px;">${skillsHtml}</div>
+            ${(expTitle || expDesc) ? `
+              <div class="cv-min-panel">
+                <div class="cv-sec-title" style="margin-top:0;">Experience</div>
+                ${expTitle ? `<div style="font-weight:700;font-size:0.94rem;color:#0f172a;margin-bottom:4px;">${expTitle}</div>` : ""}
+                ${expDesc ? `<p class="cv-text">${expDesc}</p>` : ""}
+              </div>
+            ` : ""}
+            ${edu ? `
+              <div class="cv-sec-title">Education</div>
+              <p class="cv-text">${edu}</p>
+            ` : ""}
+            ${sigBlock}
+          </div>`;
+      }
+
+      // Default: Modern Two-Column (Teal Sidebar)
+      return `
+        <div class="cv-a4-inner cv-tpl-modern ${fontClass}">
+          <aside class="cv-sidebar">
+            ${photoHtml}
+            <div class="cv-side-heading">Contact</div>
+            ${phone ? `<div class="cv-side-item">&#128222; ${phone}</div>` : ""}
+            ${email ? `<div class="cv-side-item">&#9993; ${email}</div>` : ""}
+            ${city ? `<div class="cv-side-item">&#128205; ${city}</div>` : ""}
+            <div class="cv-side-heading">Key Skills</div>
+            <div>${skillsHtml}</div>
+            <div class="cv-side-heading">Languages</div>
+            <div class="cv-side-item">${languages}</div>
+          </aside>
+          <section class="cv-main">
+            <h1 class="cv-name">${name}</h1>
+            <div class="cv-role">${role}</div>
+            <div class="cv-sec-title">Professional Summary</div>
+            <p class="cv-text">${summary}</p>
+            ${(expTitle || expDesc) ? `
+              <div class="cv-sec-title">Work Experience</div>
+              ${expTitle ? `<div style="font-weight:700;font-size:0.95rem;color:#0f172a;margin-bottom:4px;">${expTitle}</div>` : ""}
+              ${expDesc ? `<p class="cv-text">${expDesc}</p>` : ""}
+            ` : ""}
+            ${edu ? `
+              <div class="cv-sec-title">Education &amp; Qualification</div>
+              <p class="cv-text">${edu}</p>
+            ` : ""}
+            ${sigBlock}
+          </section>
+        </div>`;
+    }
+
+    function applyAutoFitToSheet(sheetEl, enabled, badgeEl) {
+      if (!sheetEl) return;
+      const inner = sheetEl.querySelector(".cv-a4-inner");
+      if (!inner) return;
+      inner.style.transform = "none";
+      inner.style.width = "100%";
+      if (!enabled) {
+        if (badgeEl) badgeEl.textContent = "Scale: 100% (Auto-Fit Off)";
+        return;
+      }
+      // Measure against exact A4 pixel height at 96dpi (~1122px)
+      const targetHeight = sheetEl.clientHeight || 1122;
+      const contentHeight = inner.scrollHeight;
+      if (contentHeight > targetHeight && targetHeight > 0) {
+        const scale = Math.max(0.72, targetHeight / contentHeight);
+        inner.style.transform = `scale(${scale.toFixed(3)})`;
+        inner.style.transformOrigin = "top center";
+        if (badgeEl) badgeEl.textContent = `Auto-Fit Scale: ${Math.round(scale * 100)}%`;
+      } else {
+        if (badgeEl) badgeEl.textContent = "Auto-Fit: 100% (Fits 1 A4 Page)";
+      }
+    }
+
+    function collectResumeBuilderData() {
+      return {
+        template: document.getElementById("rb-template").value || "modern",
+        font: document.getElementById("rb-font").value || "jakarta",
+        autoFit: document.getElementById("rb-autofit").checked,
+        name: document.getElementById("rb-name").value.trim(),
+        role: document.getElementById("rb-role").value.trim(),
+        phone: document.getElementById("rb-phone").value.trim(),
+        email: document.getElementById("rb-email").value.trim(),
+        city: document.getElementById("rb-city").value.trim(),
+        languages: document.getElementById("rb-languages").value.trim(),
+        summary: document.getElementById("rb-summary").value.trim(),
+        skills: document.getElementById("rb-skills").value.trim(),
+        expTitle: document.getElementById("rb-exp-title").value.trim(),
+        expDesc: document.getElementById("rb-exp-desc").value.trim(),
+        edu: document.getElementById("rb-edu").value.trim(),
+        photo: draftPhotoDataUrl || "",
+        signature: draftSignatureDataUrl || ""
+      };
+    }
+
+    function updateResumeLivePreview() {
+      const previewEl = document.getElementById("rb-live-preview");
+      if (!previewEl) return;
+      const data = collectResumeBuilderData();
+      previewEl.innerHTML = renderResumeTemplateHTML(data);
+      requestAnimationFrame(() => {
+        applyAutoFitToSheet(previewEl, data.autoFit, document.getElementById("cv-fit-badge"));
+      });
+    }
+
+    function populateResumeBuilder(user) {
+      const saved = getSavedResume(user.id) || {};
+      document.getElementById("rb-template").value = saved.template || "modern";
+      document.getElementById("rb-font").value = saved.font || "jakarta";
+      document.getElementById("rb-autofit").checked = saved.autoFit !== false;
+      document.getElementById("rb-name").value = saved.name || user.name || "";
+      document.getElementById("rb-role").value = saved.role || "";
+      document.getElementById("rb-phone").value = saved.phone || (user.identifier && !user.identifier.includes("@") ? user.identifier : "");
+      document.getElementById("rb-email").value = saved.email || (user.identifier && user.identifier.includes("@") ? user.identifier : "");
+      document.getElementById("rb-city").value = saved.city || user.city || "";
+      document.getElementById("rb-languages").value = saved.languages || "Hindi, English";
+      document.getElementById("rb-summary").value = saved.summary || "";
+      document.getElementById("rb-skills").value = saved.skills || user.skill || "";
+      document.getElementById("rb-exp-title").value = saved.expTitle || "";
+      document.getElementById("rb-exp-desc").value = saved.expDesc || "";
+      document.getElementById("rb-edu").value = saved.edu || "";
+      draftPhotoDataUrl = saved.photo || user.profilePhoto || "";
+      draftSignatureDataUrl = saved.signature || "";
+      updateResumeLivePreview();
+    }
+
+    function printResumeData(data) {
+      const root = document.getElementById("resume-print-root");
+      if (!root) return;
+      root.innerHTML = `<div class="cv-a4-sheet" id="print-a4-sheet">${renderResumeTemplateHTML(data)}</div>`;
+      const sheet = document.getElementById("print-a4-sheet");
+      applyAutoFitToSheet(sheet, data.autoFit !== false, null);
+      setTimeout(() => { window.print(); }, 120);
+    }
+
+    function printSavedOrCurrentResume() {
+      printResumeData(collectResumeBuilderData());
+    }
+
+    [
+      "rb-template", "rb-font", "rb-autofit", "rb-name", "rb-role", "rb-phone",
+      "rb-email", "rb-city", "rb-languages", "rb-summary", "rb-skills",
+      "rb-exp-title", "rb-exp-desc", "rb-edu"
+    ].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", updateResumeLivePreview);
+        el.addEventListener("change", updateResumeLivePreview);
+      }
+    });
+
+    function viewApplicantResume(appId) {
+      const app = getApps().find((a) => a.id === appId);
+      if (!app || app.resumeType === "none" || !app.resumeData) {
+        showToast("No resume attached with this application.", "warning");
+        return;
+      }
+      const body = document.getElementById("resume-viewer-body");
+      const title = document.getElementById("resume-viewer-title");
+      const dlBtn = document.getElementById("resume-viewer-download");
+      const printBtn = document.getElementById("resume-viewer-print");
+      dlBtn.classList.add("hidden");
+      printBtn.classList.add("hidden");
+      currentlyViewedCreatedResume = null;
+
+      if (app.resumeType === "created") {
+        title.textContent = `${app.candidateName} — Created Resume`;
+        currentlyViewedCreatedResume = app.resumeData;
+        body.innerHTML = `<div class="cv-a4-stage" style="padding:12px;"><div class="cv-a4-sheet" id="viewer-a4-sheet">${renderResumeTemplateHTML(app.resumeData)}</div></div>`;
+        requestAnimationFrame(() => {
+          applyAutoFitToSheet(document.getElementById("viewer-a4-sheet"), app.resumeData.autoFit !== false, null);
+        });
+        printBtn.classList.remove("hidden");
+      } else {
+        title.textContent = `${app.candidateName} — ${app.resumeData.name}`;
+        dlBtn.href = app.resumeData.dataUrl;
+        dlBtn.download = app.resumeData.name || "resume";
+        dlBtn.classList.remove("hidden");
+        const isImg = (app.resumeData.type || "").startsWith("image/");
+        const isPdf = (app.resumeData.type || "").includes("pdf") || (app.resumeData.name || "").toLowerCase().endsWith(".pdf");
+        if (isImg) {
+          body.innerHTML = `<img src="${app.resumeData.dataUrl}" alt="Uploaded Resume" style="max-width:100%;border-radius:10px;border:1px solid var(--border);" />`;
+        } else if (isPdf) {
+          body.innerHTML = `<iframe src="${app.resumeData.dataUrl}" style="width:100%;height:70vh;border:1px solid var(--border);border-radius:10px;"></iframe>`;
+        } else {
+          body.innerHTML = `<div style="text-align:center;padding:30px 16px;background:var(--bg);border-radius:10px;"><p style="margin-bottom:10px;"><strong>${esc(app.resumeData.name)}</strong></p><p style="font-size:0.86rem;color:var(--text-muted);">Click <strong>Download</strong> below to open this document.</p></div>`;
+        }
+      }
+      document.getElementById("resume-viewer-modal").classList.remove("hidden");
+    }
+<!-- ... existing code ... -->
